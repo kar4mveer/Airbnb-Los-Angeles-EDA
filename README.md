@@ -37,6 +37,7 @@ An end-to-end **Airbnb data analysis** of Los Angeles, California, using Inside 
 - [Project Workflow](#-project-workflow)
 - [Data Cleaning and Quality Checks](#-data-cleaning-and-quality-checks)
 - [SQL Analysis](#-sql-analysis)
+- [SQL Output Screenshots](#-sql-output-screenshots)
 - [Key Findings](#-key-findings)
 - [Recommendations](#-recommendations)
 - [Limitations](#-limitations)
@@ -172,7 +173,7 @@ No missing values or duplicates. All 265 neighbourhood names in the listings mat
 | `Host_Analysis.sql` | Host identity verification and portfolio concentration |
 | `Main_ProblemSolutions_EDA.sql` | Comparisons mapped to the main business questions |
 
-**Techniques used:** aggregate functions, `GROUP BY`, `CASE` bucketing, CTEs, `JOIN`s, `NULLIF`, `OPENJSON` with `CROSS APPLY` (to split the amenities field), and threshold filtering with `HAVING`.
+**Techniques used:** aggregate functions, `GROUP BY`, `CASE` bucketing, CTEs, `JOIN`s, `NULLIF`, `PERCENTILE_CONT`, `OPENJSON` with `CROSS APPLY` (to split the amenities field), and threshold filtering with `HAVING`.
 
 **Example — monthly calendar availability**
 
@@ -204,6 +205,28 @@ GROUP BY amenity
 HAVING COUNT(*) >= 100
 ORDER BY avg_price DESC;
 ```
+
+---
+
+## 📸 SQL Output Screenshots
+
+Query results from SQL Server Management Studio (SSMS), run on the `Airbnb` database.
+
+**Price bands vs guest ratings** (6 price bands, listings with both price and rating)
+
+![Price bands vs ratings](Screenshots/EDA3.png)
+
+**Neighbourhood performance** (average price, median price and average rating, using `PERCENTILE_CONT` with `PARTITION BY`; 160 neighbourhood rows)
+
+![Neighbourhood performance](Screenshots/EDA4.png)
+
+**Amenities vs average listing price** (using `OPENJSON` with `CROSS APPLY`; 320 amenity rows)
+
+![Amenities vs price](Screenshots/EDA2.png)
+
+**Review volume bands vs ratings**
+
+![Review bands vs ratings](Screenshots/EDA1.png)
 
 ---
 
@@ -378,7 +401,7 @@ Airbnb/
 ## 👤 Author
 
 **Karamveer Singh**
-*Computer Science Student | Aspiring Data Analyst*
+*Computer Science Graduate | Aspiring Data Analyst*
 
 | | |
 |---|---|
