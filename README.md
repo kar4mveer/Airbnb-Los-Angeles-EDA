@@ -37,7 +37,6 @@ An end-to-end **Airbnb data analysis** of Los Angeles, California, using Inside 
 - [Project Workflow](#-project-workflow)
 - [Data Cleaning and Quality Checks](#-data-cleaning-and-quality-checks)
 - [SQL Analysis](#-sql-analysis)
-- [SQL Output Screenshots](#-sql-output-screenshots)
 - [Key Findings](#-key-findings)
 - [Recommendations](#-recommendations)
 - [Limitations](#-limitations)
@@ -208,28 +207,6 @@ ORDER BY avg_price DESC;
 
 ---
 
-## 📸 SQL Output Screenshots
-
-Query results from SQL Server Management Studio (SSMS), run on the `Airbnb` database.
-
-**Price bands vs guest ratings** (6 price bands, listings with both price and rating)
-
-![Price bands vs ratings](Screenshots/EDA3.png)
-
-**Neighbourhood performance** (average price, median price and average rating, using `PERCENTILE_CONT` with `PARTITION BY`; 160 neighbourhood rows)
-
-![Neighbourhood performance](Screenshots/EDA4.png)
-
-**Amenities vs average listing price** (using `OPENJSON` with `CROSS APPLY`; 320 amenity rows)
-
-![Amenities vs price](Screenshots/EDA2.png)
-
-**Review volume bands vs ratings**
-
-![Review bands vs ratings](Screenshots/EDA1.png)
-
----
-
 ## 💡 Key Findings
 
 ### 1. Listing mix and price profile
@@ -257,6 +234,10 @@ Neighbourhoods with at least 30 listings that have both a price and a rating:
 | Silver Lake | $287.17 | $199.71 | 313 | 4.90 |
 | Exposition Park | $75.93 | $48.98 | 302 | 4.33 |
 
+**SQL output** (average price, median price and average rating per neighbourhood, using `PERCENTILE_CONT` with `PARTITION BY`):
+
+![Neighbourhood performance](Screenshots/EDA4.png)
+
 ### 3. Price bands and ratings
 
 | Price band | Listings | Avg price | Avg rating |
@@ -270,6 +251,10 @@ Neighbourhoods with at least 30 listings that have both a price and a rating:
 
 Average ratings rise gradually across price bands. This is an association, not evidence that higher prices cause higher ratings.
 
+**SQL output:**
+
+![Price bands vs ratings](Screenshots/EDA3.png)
+
 ### 4. Availability
 
 - Calendar availability was highest in **November 2026 (70.68%)** and lowest in the partial month of June 2026 (41.82%).
@@ -282,9 +267,17 @@ Average ratings rise gradually across price bands. This is an association, not e
 - 2025 had the highest full-year review count: **329,633**. 2026 (180,268 through 22 June) is a partial year.
 - Listings with more reviews have higher average ratings (4.71 for under 10 reviews up to 4.87 for 200+).
 
+**SQL output:**
+
+![Review bands vs ratings](Screenshots/EDA1.png)
+
 ### 6. Amenities
 
 Premium amenities appear among higher-priced listings (e.g. movie theater $1,809.57, private hot tub $1,077.91, private pool $1,062.60, ocean view $947.02). The comparison does not control for location, property type or size.
+
+**SQL output** (amenities split with `OPENJSON` and `CROSS APPLY`):
+
+![Amenities vs price](Screenshots/EDA2.png)
 
 ### 7. Hosts
 
@@ -370,6 +363,12 @@ Airbnb/
 │   ├── Host_Analysis.sql
 │   └── Main_ProblemSolutions_EDA.sql
 │
+├── Screenshots/           # SSMS query output screenshots (EDA1.png to EDA4.png)
+│   ├── EDA1.png
+│   ├── EDA2.png
+│   ├── EDA3.png
+│   └── EDA4.png
+│
 ├── PowerBi/               # planned
 ├── Documentation/
 └── README.md
@@ -401,7 +400,7 @@ Airbnb/
 ## 👤 Author
 
 **Karamveer Singh**
-*Computer Science Graduate | Aspiring Data Analyst*
+*Computer Science Student | Aspiring Data Analyst*
 
 | | |
 |---|---|
